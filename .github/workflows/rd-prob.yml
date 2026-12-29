@@ -1,0 +1,14 @@
+name: rd-prob
+on: [push, workflow_dispatch]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: spin-proof
+        run: |
+          echo "PROOF=$(date +%s)"
+          echo "HOST=$(hostname)"
+          uname -a
+          cat /proc/version | head -1
+          echo "CPUS=$(nproc) MEM=$(free -m | awk '/Mem:/{print $2}')MB"
+          curl -s ifconfig.me; echo
